@@ -1,0 +1,37 @@
+différentes filliére du lycée: 
+- F1: La filière F1 (Construction Mécanique ou Fabrication Mécanique) au lycée techniqueforme des techniciens spécialisés dans la conception, la modélisation et la production de pièces mécaniques. Axée sur les industries modernes, elle prépare au baccalauréat technologique via des matières comme le dessin industriel, la résistance des matériaux, l'usinage et les techniques de fabrication
+
+F2: La filière F2 du lycée techniqueest spécialisé dans l'électronique (génie électronique), axé sur l'étude des composants, circuits et systèmes pour le traitement de signaux. Elle prépare au baccalauréat technique et offre des compétences en automatismes, informatique industrielle et maintenance. Cette formation débouche sur des carrières dans l'industrie, l'aéronautique, ou l'enseignement supérieur.
+
+F3: La filière F3, ouÉlectrotechnique ,est une spécialité de l'enseignement technique industriel préparant aux métiers de l'installation, du raccordement et de la maintenance d'équipements électriques(bâtiments, usines, laboratoires). Elle combine théorie et pratique, couvrant l'électricité, l'automatisme et la mécanique.
+
+F4: La filière F4 du lycée technique,centrée sur le Génie Civil , forme des techniciens spécialisés dans la construction, le bâtiment et les travaux publics. Elle prépare au Baccalauréat technique (F4-BA Bâtiment, F4-BE Bureau d'études, ou F4-TP Travaux Publics) avec des matières clés comme le béton armé, le dessin technique, la topographie et la résistance des matériaux . 
+
+F5: La filière F5 (Froid et Climatisation) au lycée technique, notamment au Cameroun,forme des spécialistes de la conception, de l'installation et de la maintenance des systèmes frigorifiques et de conditionnement d'air. Elle combine des enseignements théoriques en physique et thermodynamique avec une forte technique pratique.  
+
+F6: La filière F6 du lycée technique, notamment au Cameroun,est spécialisée dans le Génie Chimique (chimie industrielle). Elle forme des techniciens qualifiés aptes à travailler dans les industries de transformation, cosmétiques, pharmaceutiques, ou pétrolières, avec des options comme Bioprocédés/Pétrochimie (F6-BIPE), Cosmétique et Pharmacie (F6-COPH) ou Mines et Pétroles (F6-MIPE)
+
+MISE: La filière MISE (Maintenance et Installation des Systèmes Electronique ) dans les lycées techniques (notamment au Cameroun)forme des techniciens spécialisés dans l'installation, la configuration et la maintenance d'équipements de sécurité tels que les alarmes, la vidéosurveillance, le contrôle d'accès et la détection d'incendie, répondant aux besoins croissants de sûreté. 
+
+ESF: a filière ESF (Économie Sociale et Familiale) en lycée technique (souvent STT/ESF)forme des professionnels capables d'améliorer les conditions de vie quotidienne et sociale. Elle aborde la gestion de la vie quotidienne, l'alimentation, la santé, le logement, la puériculture et la gérontologie.
+
+CMA: La filière CMA (Construction et Maintenance Automobile ) au lycée technique, souvent associé à l'option MVT (Maintenance des Véhicules de Tourisme) au Cameroun,forme des techniciens qualifiés pour l'entretien, le diagnostic et la réparation de voitures. Cette formation technique et pratique prépare aux métiers de mécanicien automobile, électronicien embarqué ou chef d'atelier. 
+
+MEHB: La filièreMEHB (Maintenance des Équipements Hospitaliers et Biomédicaux)au lycée technique (notamment à Bafoussam )forme des techniciens spécialisés dans l'installation, la maintenance et la réparation des équipements médicaux. Elle relève du secteur industriel et prépare au probatoire et au baccalauréat technique. 
+
+ih: La filièreIndustrie d'Habillement (IH) en lycée techniqueforme des professionnels qualifiés pour le secteur du prêt-à-porter et la fabrication de vêtements. Axée sur la technicité, elle prépare au BAC IH et au CAP, permettant d'accéder à des postes de styliste, modéliste, ou dans la production. La formation intègre la conception (CAO/DAO) et la gestion de production. 
+
+E: La filière E (Mathématiques et Techniques) au lycée technique est une formation scientifique et industrielle exigeante, proche de la série C, orientée vers la construction mécanique, le dessin industriel, l'électronique et les travaux pratiques. Elle prépare aux métiers de l'ingénierie et de la production industrielle.
+
+stt: La filièreSciences et Technologies du Tertiaire (STT) en lycée technique (notamment au Cameroun)prépare aux métiers de la gestion, du commerce et du secrétariat. Après une seconde générale/technique, elle se spécialise en première et terminale (ACC, ACA, CG, ESF) en se concentrant sur le droit, l'économie, la comptabilité et la communication
+mem: La filièreMEM (Maintenance Electro-Mécanique) au lycée technique est unespécialité industrielle spécialisée sur l'entretien, le diagnostic et la réparation d'équipements combinant des systèmes électriques et mécaniques. Elle forme des techniciens capables d'intervenir sur des machines de production, des moteurs ou des systèmes automatisés, mélangeant théorique et pratique. 
+
+
+
+
+
+
+
+
+
+
