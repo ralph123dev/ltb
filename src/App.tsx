@@ -414,7 +414,6 @@ const DisciplinePage = () => {
               </div>
               <h3>{p.title}</h3>
               <p>{p.content}</p>
-              <button className="btn-details">Voir le rapport complet</button>
             </div>
           ))}
           {posts.length === 0 && !loading && (
@@ -468,6 +467,15 @@ const NewsPage = () => {
               </div>
               <h3>{item.title}</h3>
               <p>{item.content}</p>
+              {item.link && (
+                <button
+                  className="btn-details"
+                  onClick={() => window.open(item.link.startsWith('http') ? item.link : `https://${item.link}`, '_blank')}
+                  style={{ marginBottom: '20px' }}
+                >
+                  Voir le rapport complet
+                </button>
+              )}
               <div className="post-footer-minimal">
                 Par Administration LTB
               </div>
@@ -565,7 +573,7 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
   const [activeTab, setActiveTab] = useState<'discipline' | 'news'>('discipline');
   const [disciplinePosts, setDisciplinePosts] = useState<any[]>([]);
   const [newsPosts, setNewsPosts] = useState<any[]>([]);
-  const [formData, setFormData] = useState({ title: '', content: '', category: '', status: 'blue' });
+  const [formData, setFormData] = useState({ title: '', content: '', category: '', status: 'blue', link: '' });
 
   useEffect(() => {
     if (isAdmin) {
@@ -605,7 +613,7 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
       });
       alert(activeTab === 'discipline' ? 'Post discipline ajouté !' : 'News ajoutée !');
       activeTab === 'discipline' ? fetchDiscipline() : fetchNews();
-      setFormData({ title: '', content: '', category: '', status: 'blue' });
+      setFormData({ title: '', content: '', category: '', status: 'blue', link: '' });
     } catch (err: any) {
       console.error("Publication error:", err);
       alert("Erreur lors de la publication : " + err.message + "\nAssurez-vous d'avoir ajouté les règles pour 'news' et 'discipline' dans votre console Firebase.");
@@ -674,7 +682,7 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
                       <label className="admin-label">Catégorie / Badge</label>
                       <input type="text" className="admin-input-premium" placeholder="Ex: Important, Session 2026, Urgent..." value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} />
                     </div>
-                    {activeTab === 'discipline' && (
+                    {activeTab === 'discipline' ? (
                       <div className="f-group">
                         <label className="admin-label">Niveau d'importance</label>
                         <select className="admin-input-premium" value={formData.status} onChange={e => setFormData({ ...formData, status: e.target.value })}>
@@ -683,6 +691,11 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
                           <option value="green">Officiel (Vert)</option>
                           <option value="orange">Avertissement (Orange)</option>
                         </select>
+                      </div>
+                    ) : (
+                      <div className="f-group">
+                        <label className="admin-label">Lien externe (Optionnel)</label>
+                        <input type="url" className="admin-input-premium" placeholder="https://exemple.com/rapport.pdf" value={formData.link} onChange={e => setFormData({ ...formData, link: e.target.value })} />
                       </div>
                     )}
                   </div>
