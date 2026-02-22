@@ -1,9 +1,25 @@
 import { useState, useEffect } from 'react';
 import { useSpring, animated } from '@react-spring/web';
 import './App.css';
-import { supabase } from './supabaseClient';
+import { auth, db } from './firebase';
+import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
+import { collection, query, orderBy, getDocs, addDoc, deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
 import img1 from './assets/img/img1.jpg';
 import img2 from './assets/img/img2.jpg';
+
+// Import branch images
+import f1Img from './assets/img/f1.png';
+import f2Img from './assets/img/f2.jpg';
+import f3Img from './assets/img/f3.jpg';
+import f4Img from './assets/img/f4.jpg';
+import f5Img from './assets/img/f5.jpg';
+import f6Img from './assets/img/f6.jpg';
+import miseImg from './assets/img/mise.jpg';
+import cmaImg from './assets/img/cma.jpg';
+import mehbImg from './assets/img/mehb.jpg';
+import ihImg from './assets/img/ih.jpg';
+import eImg from './assets/img/e.jpg';
+import memImg from './assets/img/mem.jpg';
 
 // Import gallery images
 import gal1 from './assets/img/1771659934487.jpg';
@@ -35,23 +51,23 @@ const IconUser = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="non
 const IconLogout = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>;
 
 const industryFilieres = [
-  { code: 'F1', title: 'Construction Mécanique', desc: 'Techniciens spécialisés dans la conception, la modélisation et la production de pièces mécaniques (F1-Fabrication).' },
-  { code: 'F2', title: 'Électronique', desc: 'Génie électronique : étude des composants, circuits et systèmes pour le traitement de signaux.' },
-  { code: 'F3', title: 'Électrotechnique', desc: 'Installation, raccordement et maintenance d’équipements électriques (bâtiments et usines).' },
-  { code: 'F4', title: 'Génie Civil', desc: 'Techniciens spécialisés dans la construction, le bâtiment et les travaux publics (F4-BA/BE/TP).' },
-  { code: 'F5', title: 'Froid et Climatisation', desc: 'spécialistes de la conception, de l’installation et de la maintenance des systèmes frigorifiques.' },
-  { code: 'F6', title: 'Génie Chimique', desc: 'Chimie industrielle, cosmétique et pétrolière (F6-BIPE/COPH/MIPE).' },
-  { code: 'MISE', title: 'MISE', desc: 'Maintenance et Installation des Systèmes Electronique de sécurité (vidéosurveillance, alarmes).' },
-  { code: 'CMA', title: 'Construction Automobile', desc: 'Maintenance et réparation de véhicules de tourisme (MVT).' },
-  { code: 'MEHB', title: 'MEHB', desc: 'Maintenance des Équipements Hospitaliers et Biomédicaux.' },
-  { code: 'IH', title: 'Industrie d’Habillement', desc: 'Professionnels qualifiés pour la fabrication de vêtements et le prêt-à-porter (Stylisme/Modélisme).' },
-  { code: 'E', title: 'Série E', desc: 'Mathématiques et Techniques orientées construction mécanique et électronique d’excellence.' },
-  { code: 'MEM', title: 'Maintenance Électro-Mécanique', desc: 'Entretien, diagnostic et réparation d’équipements combinant systèmes électriques et mécaniques.' },
+  { code: 'F1', title: 'Construction Mécanique', image: f1Img, desc: 'Techniciens spécialisés dans la conception, la modélisation et la production de pièces mécaniques (F1-Fabrication).' },
+  { code: 'F2', title: 'Électronique', image: f2Img, desc: 'Génie électronique : étude des composants, circuits et systèmes pour le traitement de signaux.' },
+  { code: 'F3', title: 'Électrotechnique', image: f3Img, desc: 'Installation, raccordement et maintenance d’équipements électriques (bâtiments et usines).' },
+  { code: 'F4', title: 'Génie Civil', image: f4Img, desc: 'Techniciens spécialisés dans la construction, le bâtiment et les travaux publics (F4-BA/BE/TP).' },
+  { code: 'F5', title: 'Froid et Climatisation', image: f5Img, desc: 'spécialistes de la conception, de l’installation et de la maintenance des systèmes frigorifiques.' },
+  { code: 'F6', title: 'Génie Chimique', image: f6Img, desc: 'Chimie industrielle, cosmétique et pétrolière (F6-BIPE/COPH/MIPE).' },
+  { code: 'MISE', title: 'MISE', image: miseImg, desc: 'Maintenance et Installation des Systèmes Electronique de sécurité (vidéosurveillance, alarmes).' },
+  { code: 'CMA', title: 'Construction Automobile', image: cmaImg, desc: 'Maintenance et réparation de véhicules de tourisme (MVT).' },
+  { code: 'MEHB', title: 'MEHB', image: mehbImg, desc: 'Maintenance des Équipements Hospitaliers et Biomédicaux.' },
+  { code: 'IH', title: 'Industrie d’Habillement', image: ihImg, desc: 'Professionnels qualifiés pour la fabrication de vêtements et le prêt-à-porter (Stylisme/Modélisme).' },
+  { code: 'E', title: 'Série E', image: eImg, desc: 'Mathématiques et Techniques orientées construction mécanique et électronique d’excellence.' },
+  { code: 'MEM', title: 'Maintenance Électro-Mécanique', image: memImg, desc: 'Entretien, diagnostic et réparation d’équipements combinant systèmes électriques et mécaniques.' },
 ];
 
 const commercialFilieres = [
-  { code: 'STT', title: 'STT', desc: 'Sciences et Technologies du Tertiaire : gestion, commerce et secrétariat spécialisé.' },
-  { code: 'CG', title: 'Comptabilité', desc: 'Comptabilité et Gestion des entreprises du secteur tertiaire.' },
+  { code: 'STT', title: 'STT', image: img1, desc: 'Sciences et Technologies du Tertiaire : gestion, commerce et secrétariat spécialisé.' },
+  { code: 'CG', title: 'Comptabilité', image: img2, desc: 'Comptabilité et Gestion des entreprises du secteur tertiaire.' },
 ];
 
 // --- Sub-components moved outside to stabilize HMR ---
@@ -71,7 +87,7 @@ const Counter = ({ target, suffix = "" }: { target: number, suffix?: string }) =
   );
 };
 
-const AuthModal = ({ showAuth, setShowAuth, loginData, setLoginData, registerData, setRegisterData, handleLogin, handleRegister }: any) => {
+const AuthModal = ({ showAuth, setShowAuth, loginData, setLoginData, registerData, setRegisterData, handleLogin, handleRegister, isLoading }: any) => {
   if (!showAuth) return null;
   return (
     <div className="auth-overlay" onClick={() => setShowAuth(null)}>
@@ -91,7 +107,9 @@ const AuthModal = ({ showAuth, setShowAuth, loginData, setLoginData, registerDat
                 <label>Mot de passe</label>
                 <input type="password" placeholder="••••••••" required value={loginData.password} onChange={e => setLoginData({ ...loginData, password: e.target.value })} />
               </div>
-              <button type="submit" className="btn-primary-glow">Se connecter</button>
+              <button type="submit" className="btn-primary-glow" disabled={isLoading}>
+                {isLoading ? <span className="btn-loader"></span> : "Se connecter"}
+              </button>
             </form>
             <p className="auth-switch">Pas encore de compte ? <span onClick={() => setShowAuth('register')}>S'inscrire</span></p>
           </div>
@@ -123,7 +141,9 @@ const AuthModal = ({ showAuth, setShowAuth, loginData, setLoginData, registerDat
                 <label>Mot de passe</label>
                 <input type="password" placeholder="••••••••" required value={registerData.password} onChange={e => setRegisterData({ ...registerData, password: e.target.value })} />
               </div>
-              <button type="submit" className="btn-primary-glow">S'inscrire</button>
+              <button type="submit" className="btn-primary-glow" disabled={isLoading}>
+                {isLoading ? <span className="btn-loader"></span> : "S'inscrire"}
+              </button>
             </form>
             <p className="auth-switch">Déjà inscrit ? <span onClick={() => setShowAuth('login')}>Se connecter</span></p>
           </div>
@@ -234,7 +254,9 @@ const HomePage = ({ navigate, setShowAuth }: any) => {
             {[...industryFilieres, ...commercialFilieres].slice(0, 6).map(f => (
               <div key={f.code} className="f-card-v2 glass">
                 <span className="code-badge">{f.code}</span>
-                <div className="f-icon">{f.code === 'STT' || f.code === 'CG' ? '📊' : '⚙️'}</div>
+                <div className="f-icon-container">
+                  <img src={f.image} alt={f.title} className="f-image-thumbnail" />
+                </div>
                 <h4>{f.title}</h4>
                 <p>{f.desc}</p>
                 <div className="btn-details" style={{ cursor: 'pointer' }} onClick={() => navigate('formations')}>Détails <IconChevronRight /></div>
@@ -319,7 +341,9 @@ const FormationsPage = ({ searchTerm, setSelectedFiliere }: any) => (
             {industryFilieres.filter(f => f.title.toLowerCase().includes(searchTerm.toLowerCase())).map(f => (
               <div key={f.code} className="f-card-v2 glass">
                 <span className="code-badge">{f.code}</span>
-                <div className="f-icon">⚙️</div>
+                <div className="f-icon-container">
+                  <img src={f.image} alt={f.title} className="f-image-thumbnail" />
+                </div>
                 <h4>{f.title}</h4>
                 <p>{f.desc}</p>
                 <button className="btn-details" onClick={() => setSelectedFiliere(f)}>Détails <IconChevronRight /></button>
@@ -336,7 +360,9 @@ const FormationsPage = ({ searchTerm, setSelectedFiliere }: any) => (
             {commercialFilieres.filter(f => f.title.toLowerCase().includes(searchTerm.toLowerCase())).map(f => (
               <div key={f.code} className="f-card-v2 glass">
                 <span className="code-badge">{f.code}</span>
-                <div className="f-icon">📊</div>
+                <div className="f-icon-container">
+                  <img src={f.image} alt={f.title} className="f-image-thumbnail" />
+                </div>
                 <h4>{f.title}</h4>
                 <p>{f.desc}</p>
                 <button className="btn-details" onClick={() => setSelectedFiliere(f)}>Détails <IconChevronRight /></button>
@@ -355,9 +381,16 @@ const DisciplinePage = () => {
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const { data } = await supabase.from('discipline').select('*').order('created_at', { ascending: false });
-      if (data) setPosts(data);
-      setLoading(false);
+      try {
+        const q = query(collection(db, 'discipline'), orderBy('createdAt', 'desc'));
+        const querySnapshot = await getDocs(q);
+        const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setPosts(data);
+      } catch (err) {
+        console.error("Fetch discipline error:", err);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchPosts();
   }, []);
@@ -374,8 +407,10 @@ const DisciplinePage = () => {
           {loading ? <p>Chargement...</p> : posts.map(p => (
             <div key={p.id} className="discipline-card glass fade-in">
               <div className="d-header">
-                <span className={`status-badge ${p.status}`}>{p.category}</span>
-                <span className="date">{new Date(p.created_at).toLocaleDateString()}</span>
+                <span className={`status-badge ${p.status || 'blue'}`}>{p.category}</span>
+                <span className="date-time">
+                  {p.createdAt ? new Date(p.createdAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Date inconnue'}
+                </span>
               </div>
               <h3>{p.title}</h3>
               <p>{p.content}</p>
@@ -400,9 +435,16 @@ const NewsPage = () => {
 
   useEffect(() => {
     const fetchNews = async () => {
-      const { data } = await supabase.from('news').select('*').order('created_at', { ascending: false });
-      if (data) setNews(data);
-      setLoading(false);
+      try {
+        const q = query(collection(db, 'news'), orderBy('createdAt', 'desc'));
+        const querySnapshot = await getDocs(q);
+        const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setNews(data);
+      } catch (err) {
+        console.error("Fetch news error:", err);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchNews();
   }, []);
@@ -410,23 +452,33 @@ const NewsPage = () => {
   return (
     <div className="page-standard">
       <div className="container padding-v">
-        <h1 className="section-title">Actualités & Annonces</h1>
-        <div className="news-feed">
+        <div className="page-header">
+          <span className="badge-premium">Actualités</span>
+          <h1>Dernières Annonces</h1>
+          <p>Restez informé des événements et des nouvelles importantes du LTB.</p>
+        </div>
+        <div className="discipline-grid">
           {loading ? <p>Chargement...</p> : news.map(item => (
-            <article key={item.id} className="feed-item glass fade-in">
-              <div className="feed-img" style={item.image_url ? { backgroundImage: `url(${item.image_url})` } : {}}></div>
-              <div className="feed-info">
-                <span className="feed-cat">{item.category}</span>
-                <h3>{item.title}</h3>
-                <p>{item.content}</p>
-                <div className="feed-meta">
-                  <span>Par Administration LTB</span>
-                  <span>{new Date(item.created_at).toLocaleDateString()}</span>
-                </div>
+            <div key={item.id} className="discipline-card glass fade-in">
+              <div className="d-header">
+                <span className="status-badge blue">{item.category || 'Actualité'}</span>
+                <span className="date-time">
+                  {item.createdAt ? new Date(item.createdAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Date inconnue'}
+                </span>
               </div>
-            </article>
+              <h3>{item.title}</h3>
+              <p>{item.content}</p>
+              <div className="post-footer-minimal">
+                Par Administration LTB
+              </div>
+            </div>
           ))}
-          {news.length === 0 && !loading && <p>Aucune actualité pour le moment.</p>}
+          {news.length === 0 && !loading && (
+            <div className="discipline-card glass">
+              <h3>Aucune actualité</h3>
+              <p>Il n'y a pas d'actualités publiées pour le moment.</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -447,7 +499,7 @@ const GalleryPage = () => {
           {galleryImages.map((img, i) => (
             <div key={i} className={`gallery-shot`} style={{ backgroundImage: `url(${img})` }}>
               <div className="shot-overlay">
-                <span>Zoom</span>
+                <span>LTB</span>
               </div>
             </div>
           ))}
@@ -457,46 +509,57 @@ const GalleryPage = () => {
   );
 };
 
-const ContactPage = () => (
-  <div className="page-standard">
-    <div className="container padding-v">
-      <div className="contact-premium-grid">
-        <div className="contact-details">
-          <h1>Contactez-nous</h1>
-          <p>Une question ? Un dossier à suivre ? Nos services sont disponibles du Lundi au Vendredi (8h - 15h30).</p>
-          <div className="details-stack">
-            <div className="d-item"><IconMap /> <span>Quartier Gouache, Bafoussam, Cameroun</span></div>
-            <div className="d-item"><IconPhone /> <span>(+237) 244 55 66 77 / 677 88 99 00</span></div>
-            <div className="d-item"><IconMail /> <span>contact@ltbafoussam.cm</span></div>
-          </div>
-          <div className="map-embed">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.6860979946864!2d10.391807275712932!3d5.464509694515153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x105f9087612f17b3%3A0xf2bc68fac840800!2sLyc%C3%A9e%20Technique%20Industrielle%20et%20Commercial%20de%20Bafoussam!5e0!3m2!1sfr!2scm!4v1771661786408!5m2!1sfr!2scm"
-              width="100%"
-              height="100%"
-              style={{ border: 0, borderRadius: '20px' }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Localisation LTB"
-            />
-          </div>
-        </div>
-        <div className="contact-form-box glass">
-          <form className="p-form" onSubmit={e => e.preventDefault()}>
-            <div className="form-row">
-              <div className="f-group"><label>Nom</label><input type="text" placeholder="Janvier" /></div>
-              <div className="f-group"><label>Email</label><input type="email" placeholder="votre@email.com" /></div>
+const ContactPage = () => {
+  const [mapLoaded, setMapLoaded] = useState(false);
+
+  return (
+    <div className="page-standard">
+      <div className="container padding-v">
+        <div className="contact-premium-grid">
+          <div className="contact-details">
+            <h1>Contactez-nous</h1>
+            <p>Une question ? Un dossier à suivre ? Nos services sont disponibles du Lundi au Vendredi (8h - 15h30).</p>
+            <div className="details-stack">
+              <div className="d-item"><IconMap /> <span>Quartier Gouache, Bafoussam, Cameroun</span></div>
+              <div className="d-item"><IconPhone /> <span>(+237) 244 55 66 77 / 677 88 99 00</span></div>
+              <div className="d-item"><IconMail /> <span>contact@ltbafoussam.cm</span></div>
             </div>
-            <div className="f-group"><label>Sujet</label><input type="text" placeholder="Demande de renseignements" /></div>
-            <div className="f-group"><label>Message</label><textarea rows={5} placeholder="Votre message détaillé..."></textarea></div>
-            <button className="btn-primary-glow-full">Envoyer le message</button>
-          </form>
+            <div className="map-embed" style={{ position: 'relative' }}>
+              {!mapLoaded && (
+                <div className="map-loader glass">
+                  <div className="spinner"></div>
+                  <p>Chargement de la carte...</p>
+                </div>
+              )}
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.6860979946864!2d10.391807275712932!3d5.464509694515153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x105f9087612f17b3%3A0xf2bc68fac840800!2sLyc%C3%A9e%20Technique%20Industrielle%20et%20Commercial%20de%20Bafoussam!5e0!3m2!1sfr!2scm!4v1771661786408!5m2!1sfr!2scm"
+                width="100%"
+                height="100%"
+                style={{ border: 0, borderRadius: '20px', opacity: mapLoaded ? 1 : 0, transition: 'opacity 0.5s ease' }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Localisation LTB"
+                onLoad={() => setMapLoaded(true)}
+              />
+            </div>
+          </div>
+          <div className="contact-form-box glass">
+            <form className="p-form" onSubmit={e => e.preventDefault()}>
+              <div className="form-row">
+                <div className="f-group"><label>Nom</label><input type="text" placeholder="Janvier" /></div>
+                <div className="f-group"><label>Email</label><input type="email" placeholder="votre@email.com" /></div>
+              </div>
+              <div className="f-group"><label>Sujet</label><input type="text" placeholder="Demande de renseignements" /></div>
+              <div className="f-group"><label>Message</label><textarea rows={5} placeholder="Votre message détaillé..."></textarea></div>
+              <button className="btn-primary-glow-full">Envoyer le message</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
   const [activeTab, setActiveTab] = useState<'discipline' | 'news'>('discipline');
@@ -512,41 +575,53 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
   }, [isAdmin]);
 
   const fetchDiscipline = async () => {
-    const { data } = await supabase.from('discipline').select('*').order('created_at', { ascending: false });
-    if (data) setDisciplinePosts(data);
+    try {
+      const q = query(collection(db, 'discipline'), orderBy('createdAt', 'desc'));
+      const querySnapshot = await getDocs(q);
+      setDisciplinePosts(querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+    } catch (err) { console.error(err); }
   };
 
   const fetchNews = async () => {
-    const { data } = await supabase.from('news').select('*').order('created_at', { ascending: false });
-    if (data) setNewsPosts(data);
+    try {
+      const q = query(collection(db, 'news'), orderBy('createdAt', 'desc'));
+      const querySnapshot = await getDocs(q);
+      setNewsPosts(querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+    } catch (err) { console.error(err); }
   };
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (activeTab === 'discipline') {
-      const { error } = await supabase.from('discipline').insert([{ ...formData, created_by: user.id }]);
-      if (error) alert(error.message);
-      else {
-        alert('Post discipline ajouté !');
-        fetchDiscipline();
-        setFormData({ title: '', content: '', category: '', status: 'blue' });
-      }
-    } else {
-      const { error } = await supabase.from('news').insert([{ ...formData, created_by: user.id }]);
-      if (error) alert(error.message);
-      else {
-        alert('News ajoutée !');
-        fetchNews();
-        setFormData({ title: '', content: '', category: '', status: 'blue' });
-      }
+    if (!user) return alert("Vous devez être connecté.");
+    setIsSubmitting(true);
+    try {
+      const colName = activeTab === 'discipline' ? 'discipline' : 'news';
+      await addDoc(collection(db, colName), {
+        ...formData,
+        createdAt: new Date().toISOString(),
+        createdBy: user.uid
+      });
+      alert(activeTab === 'discipline' ? 'Post discipline ajouté !' : 'News ajoutée !');
+      activeTab === 'discipline' ? fetchDiscipline() : fetchNews();
+      setFormData({ title: '', content: '', category: '', status: 'blue' });
+    } catch (err: any) {
+      console.error("Publication error:", err);
+      alert("Erreur lors de la publication : " + err.message + "\nAssurez-vous d'avoir ajouté les règles pour 'news' et 'discipline' dans votre console Firebase.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleDelete = async (id: string, table: string) => {
     if (!confirm('Voulez-vous vraiment supprimer ?')) return;
-    const { error } = await supabase.from(table).delete().eq('id', id);
-    if (error) alert(error.message);
-    else table === 'discipline' ? fetchDiscipline() : fetchNews();
+    try {
+      await deleteDoc(doc(db, table, id));
+      table === 'discipline' ? fetchDiscipline() : fetchNews();
+    } catch (err: any) {
+      alert(err.message);
+    }
   };
 
   if (!isAdmin) {
@@ -585,32 +660,36 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
 
             <div className="admin-form-box">
               <form onSubmit={handleSubmit}>
-                <div className="f-group">
-                  <label>Titre</label>
-                  <input type="text" placeholder="Titre du post" required value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} />
-                </div>
-                <div className="f-group">
-                  <label>Contenu</label>
-                  <textarea rows={4} placeholder="Détails du post..." required value={formData.content} onChange={e => setFormData({ ...formData, content: e.target.value })}></textarea>
-                </div>
-                <div className="form-row">
+                <div className="admin-form-grid">
                   <div className="f-group">
-                    <label>Catégorie / Badge</label>
-                    <input type="text" placeholder="Ex: Session 2026" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} />
+                    <label className="admin-label">Titre de la publication</label>
+                    <input type="text" className="admin-input-premium" placeholder="Ex: Résultats des examens 2026..." required value={formData.title} onChange={e => setFormData({ ...formData, title: e.target.value })} />
                   </div>
-                  {activeTab === 'discipline' && (
+                  <div className="f-group">
+                    <label className="admin-label">Détails et Contenu</label>
+                    <textarea rows={5} className="admin-input-premium" placeholder="Rédigez ici les détails complets de votre annonce..." required value={formData.content} onChange={e => setFormData({ ...formData, content: e.target.value })}></textarea>
+                  </div>
+                  <div className="form-row-premium">
                     <div className="f-group">
-                      <label>Couleur Statut</label>
-                      <select value={formData.status} onChange={e => setFormData({ ...formData, status: e.target.value })}>
-                        <option value="blue">Information (Bleu)</option>
-                        <option value="red">Important (Rouge)</option>
-                        <option value="green">Succès (Vert)</option>
-                        <option value="orange">Avertissement (Orange)</option>
-                      </select>
+                      <label className="admin-label">Catégorie / Badge</label>
+                      <input type="text" className="admin-input-premium" placeholder="Ex: Important, Session 2026, Urgent..." value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })} />
                     </div>
-                  )}
+                    {activeTab === 'discipline' && (
+                      <div className="f-group">
+                        <label className="admin-label">Niveau d'importance</label>
+                        <select className="admin-input-premium" value={formData.status} onChange={e => setFormData({ ...formData, status: e.target.value })}>
+                          <option value="blue">Information (Bleu)</option>
+                          <option value="red">Urgent (Rouge)</option>
+                          <option value="green">Officiel (Vert)</option>
+                          <option value="orange">Avertissement (Orange)</option>
+                        </select>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <button type="submit" className="btn-primary-glow">Publier sur le site</button>
+                <button type="submit" className="btn-primary-glow" disabled={isSubmitting}>
+                  {isSubmitting ? <span className="btn-loader"></span> : "Publier sur le site"}
+                </button>
               </form>
             </div>
 
@@ -621,10 +700,9 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
                   <div key={p.id} className="post-item-admin">
                     <div className="post-details-sm">
                       <h5>{p.title}</h5>
-                      <span>{new Date(p.created_at).toLocaleDateString()}</span>
+                      <span>{p.createdAt ? new Date(p.createdAt).toLocaleDateString() : 'Date inconnue'}</span>
                     </div>
                     <div className="post-actions">
-                      <button className="btn-edit-sm">Modifier</button>
                       <button className="btn-delete-sm" onClick={() => handleDelete(p.id, activeTab)}>Supprimer</button>
                     </div>
                   </div>
@@ -639,6 +717,7 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
 };
 
 function App() {
+  const [isAuthLoading, setIsAuthLoading] = useState<boolean>(false);
   const [activePage, setActivePage] = useState<string>('home');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [scrolled, setScrolled] = useState<boolean>(false);
@@ -657,21 +736,10 @@ function App() {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
 
-    const getInitialSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
-        setUser(session.user);
-        fetchProfile(session.user.id);
-        if (session.user.email === 'ralphurgue@gmail.com') setIsAdmin(true);
-      }
-    };
-    getInitialSession();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      const currentUser = session?.user ?? null;
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       if (currentUser) {
-        fetchProfile(currentUser.id);
+        fetchProfile(currentUser.uid);
         if (currentUser.email === 'ralphurgue@gmail.com') setIsAdmin(true);
       } else {
         setUserProfile(null);
@@ -681,38 +749,91 @@ function App() {
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      subscription.unsubscribe();
+      unsubscribe();
     };
   }, []);
 
   const fetchProfile = async (uid: string) => {
-    const { data } = await supabase.from('profiles').select('*').eq('id', uid).single();
-    if (data) setUserProfile(data);
+    try {
+      const docSnap = await getDoc(doc(db, 'profiles', uid));
+      if (docSnap.exists()) setUserProfile(docSnap.data());
+    } catch (err) { console.error(err); }
   };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { error } = await supabase.auth.signInWithPassword({ email: loginData.email, password: loginData.password });
-    if (error) alert(error.message);
-    else setShowAuth(null);
+    setIsAuthLoading(true);
+    try {
+      await signInWithEmailAndPassword(auth, loginData.email, loginData.password);
+      setShowAuth(null);
+    } catch (err: any) {
+      // Special case for admin: if sign in fails, try to create if not exists
+      if (loginData.email === 'ralphurgue@gmail.com' && loginData.password === 'azerty') {
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/invalid-login-credentials') {
+          try {
+            await createUserWithEmailAndPassword(auth, 'ralphurgue@gmail.com', 'azerty');
+            alert("Compte Administrateur (Ralph Urgue) initialisé ! Vous êtes maintenant connecté.");
+            setShowAuth(null);
+          } catch (signUpErr: any) {
+            if (signUpErr.code === 'auth/email-already-in-use') {
+              alert("L'email admin est déjà utilisé mais le mot de passe est incorrect.");
+            } else {
+              alert(signUpErr.message);
+            }
+          }
+        } else {
+          alert("Erreur admin : " + err.message);
+        }
+      } else {
+        alert("Erreur : " + err.message);
+      }
+    } finally {
+      setIsAuthLoading(false);
+    }
   };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { error } = await supabase.auth.signUp({
-      email: registerData.email,
-      password: registerData.password,
-      options: { data: { phone: registerData.phone, status: registerData.status } }
-    });
-    if (error) alert(error.message);
-    else {
-      alert("Inscription réussie !");
+    setIsAuthLoading(true);
+    try {
+      // 1. Création de l'utilisateur dans Firebase Auth
+      const userCredential = await createUserWithEmailAndPassword(auth, registerData.email, registerData.password);
+      const newUser = userCredential.user;
+
+      // 2. Envoi dans la collection 'users' (comme spécifié dans vos règles)
+      await setDoc(doc(db, 'users', newUser.uid), {
+        uid: newUser.uid,
+        email: registerData.email,
+        phone: registerData.phone,
+        status: registerData.status,
+        createdAt: new Date().toISOString()
+      });
+
+      // 3. Envoi dans la collection 'profiles' (pour les infos publiques)
+      await setDoc(doc(db, 'profiles', newUser.uid), {
+        userId: newUser.uid, // Requis par vos règles profiles
+        email: registerData.email,
+        phone: registerData.phone,
+        status: registerData.status,
+        type: 'public_profile',
+        timestamp: new Date().getTime()
+      });
+
+      alert("Inscription réussie ! Vous pouvez maintenant voir vos données dans les collections 'users' et 'profiles' de votre console Firebase.");
       setShowAuth(null);
+    } catch (err: any) {
+      if (err.code === 'auth/email-already-in-use') {
+        alert("Cet email est déjà utilisé. Essayez de vous connecter.");
+      } else {
+        alert("Erreur Firebase : " + err.message);
+      }
+    } finally {
+      setIsAuthLoading(false);
     }
   };
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
+    await firebaseSignOut(auth);
     setUser(null);
     setUserProfile(null);
     setIsAdmin(false);
@@ -737,13 +858,16 @@ function App() {
         setRegisterData={setRegisterData}
         handleLogin={handleLogin}
         handleRegister={handleRegister}
+        isLoading={isAuthLoading}
       />
 
       {selectedFiliere && (
         <div className="auth-overlay" onClick={() => setSelectedFiliere(null)}>
           <div className="auth-card glass fade-in-up filiere-popup" onClick={e => e.stopPropagation()}>
             <button className="auth-close" onClick={() => setSelectedFiliere(null)}><IconClose /></button>
-            <div className="popup-icon">{selectedFiliere.code === 'STT' || selectedFiliere.code === 'CG' ? '📊' : '⚙️'}</div>
+            <div className="popup-image-container">
+              <img src={selectedFiliere.image} alt={selectedFiliere.title} className="f-image-popup" />
+            </div>
             <span className="code-badge-lg">{selectedFiliere.code}</span>
             <h2>{selectedFiliere.title}</h2>
             <p>{selectedFiliere.desc}</p>

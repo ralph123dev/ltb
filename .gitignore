@@ -58,3 +58,6 @@ Thumbs.db
 # Sensitive files (auto-detected)
 node_modules
 
+
+# Firebase secrets
+src/firebase.json
