@@ -6,6 +6,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndP
 import { collection, query, orderBy, getDocs, addDoc, deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
 import img1 from './assets/img/img1.jpg';
 import img2 from './assets/img/img2.jpg';
+import searchData from './data.json';
 
 // Import branch images
 import f1Img from './assets/img/f1.png';

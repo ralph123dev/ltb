@@ -1,0 +1,122 @@
+{
+  "filieres": [
+    {
+      "id": "F1",
+      "name": "Construction Mécanique",
+      "description": "La filière F1 (Construction Mécanique ou Fabrication Mécanique) au lycée technique forme des techniciens spécialisés dans la conception, la modélisation et la production de pièces mécaniques. Axée sur les industries modernes, elle prépare au baccalauréat technologique via des matières comme le dessin industriel, la résistance des matériaux, l'usinage et les techniques de fabrication.",
+      "keywords": ["mécanique", "construction", "fabrication", "usinage", "dessin industriel"]
+    },
+    {
+      "id": "F2",
+      "name": "Génie Électronique",
+      "description": "La filière F2 du lycée technique est spécialisée dans l'électronique (génie électronique), axée sur l'étude des composants, circuits et systèmes pour le traitement de signaux. Elle prépare au baccalauréat technique et offre des compétences en automatismes, informatique industrielle et maintenance.",
+      "keywords": ["électronique", "circuits", "signaux", "automatismes", "informatique industrielle"]
+    },
+    {
+      "id": "F3",
+      "name": "Électrotechnique",
+      "description": "La filière F3, ou Électrotechnique, est une spécialité de l'enseignement technique industriel préparant aux métiers de l'installation, du raccordement et de la maintenance d'équipements électriques (bâtiments, usines, laboratoires). Elle combine théorie et pratique, couvrant l'électricité, l'automatisme et la mécanique.",
+      "keywords": ["électrotechnique", "électricité", "installation", "maintenance", "équipements électriques"]
+    },
+    {
+      "id": "F4",
+      "name": "Génie Civil",
+      "description": "La filière F4 du lycée technique, centrée sur le Génie Civil, forme des techniciens spécialisés dans la construction, le bâtiment et les travaux publics. Elle prépare au Baccalauréat technique avec des matières clés comme le béton armé, le dessin technique, la topographie et la résistance des matériaux.",
+      "keywords": ["génie civil", "construction", "bâtiment", "travaux publics", "béton armé"]
+    },
+    {
+      "id": "F5",
+      "name": "Froid et Climatisation",
+      "description": "La filière F5 (Froid et Climatisation) au lycée technique forme des spécialistes de la conception, de l'installation et de la maintenance des systèmes frigorifiques et de conditionnement d'air. Elle combine des enseignements théoriques en physique et thermodynamique avec une forte pratique technique.",
+      "keywords": ["froid", "climatisation", "frigorifique", "thermodynamique", "conditionnement d'air"]
+    },
+    {
+      "id": "F6",
+      "name": "Génie Chimique",
+      "description": "La filière F6 du lycée technique est spécialisée dans le Génie Chimique (chimie industrielle). Elle forme des techniciens qualifiés aptes à travailler dans les industries de transformation, cosmétiques, pharmaceutiques, ou pétrolières.",
+      "keywords": ["chimie", "génie chimique", "chimie industrielle", "pharmaceutique", "cosmétique", "pétrole"]
+    },
+    {
+      "id": "MISE",
+      "name": "Maintenance et Installation des Systèmes Électroniques",
+      "description": "La filière MISE (Maintenance et Installation des Systèmes Électroniques) dans les lycées techniques forme des techniciens spécialisés dans l'installation, la configuration et la maintenance d'équipements de sécurité tels que les alarmes, la vidéosurveillance, le contrôle d'accès et la détection d'incendie.",
+      "keywords": ["mise", "maintenance", "électronique", "sécurité", "vidéosurveillance", "alarmes"]
+    },
+    {
+      "id": "ESF",
+      "name": "Économie Sociale et Familiale",
+      "description": "La filière ESF (Économie Sociale et Familiale) en lycée technique forme des professionnels capables d'améliorer les conditions de vie quotidienne et sociale. Elle aborde la gestion de la vie quotidienne, l'alimentation, la santé, le logement, la puériculture et la gérontologie.",
+      "keywords": ["économie", "sociale", "familiale", "santé", "alimentation", "puériculture"]
+    },
+    {
+      "id": "CMA",
+      "name": "Construction et Maintenance Automobile",
+      "description": "La filière CMA (Construction et Maintenance Automobile) au lycée technique forme des techniciens qualifiés pour l'entretien, le diagnostic et la réparation de voitures. Cette formation technique et pratique prépare aux métiers de mécanicien automobile, électronicien embarqué ou chef d'atelier.",
+      "keywords": ["automobile", "mécanique", "maintenance", "réparation", "diagnostic", "voiture"]
+    },
+    {
+      "id": "MEHB",
+      "name": "Maintenance des Équipements Hospitaliers et Biomédicaux",
+      "description": "La filière MEHB (Maintenance des Équipements Hospitaliers et Biomédicaux) au lycée technique forme des techniciens spécialisés dans l'installation, la maintenance et la réparation des équipements médicaux. Elle relève du secteur industriel et prépare au probatoire et au baccalauréat technique.",
+      "keywords": ["biomédical", "hospitalier", "équipements médicaux", "maintenance", "santé"]
+    },
+    {
+      "id": "IH",
+      "name": "Industrie d'Habillement",
+      "description": "La filière IH (Industrie d'Habillement) en lycée technique forme des professionnels qualifiés pour le secteur du prêt-à-porter et la fabrication de vêtements. Axée sur la technicité, elle permet d'accéder à des postes de styliste, modéliste, ou dans la production. La formation intègre la conception (CAO/DAO) et la gestion de production.",
+      "keywords": ["habillement", "vêtement", "styliste", "mode", "textile", "modéliste"]
+    },
+    {
+      "id": "E",
+      "name": "Mathématiques et Techniques",
+      "description": "La filière E (Mathématiques et Techniques) au lycée technique est une formation scientifique et industrielle exigeante, orientée vers la construction mécanique, le dessin industriel, l'électronique et les travaux pratiques. Elle prépare aux métiers de l'ingénierie et de la production industrielle.",
+      "keywords": ["mathématiques", "techniques", "ingénierie", "dessin industriel", "sciences"]
+    },
+    {
+      "id": "STT",
+      "name": "Sciences et Technologies du Tertiaire",
+      "description": "La filière Sciences et Technologies du Tertiaire (STT) en lycée technique prépare aux métiers de la gestion, du commerce et du secrétariat. Elle se spécialise en première et terminale en se concentrant sur le droit, l'économie, la comptabilité et la communication.",
+      "keywords": ["stt", "gestion", "commerce", "comptabilité", "secrétariat", "économie"]
+    },
+    {
+      "id": "MEM",
+      "name": "Maintenance Électro-Mécanique",
+      "description": "La filière MEM (Maintenance Électro-Mécanique) au lycée technique est une spécialité industrielle spécialisée sur l'entretien, le diagnostic et la réparation d'équipements combinant des systèmes électriques et mécaniques. Elle forme des techniciens capables d'intervenir sur des machines de production, des moteurs ou des systèmes automatisés.",
+      "keywords": ["mécanique", "électrique", "maintenance", "électro-mécanique", "automatisé"]
+    }
+  ],
+  "contact": {
+    "school_name": "Lycée Technique",
+    "email": "info@lyceetechnique.cm",
+    "phone": "+237 2 22 XX XX XX",
+    "address": "Yaoundé, Cameroun",
+    "website": "www.lyceetechnique.cm",
+    "hours": {
+      "monday_friday": "07:00 - 17:00",
+      "saturday": "09:00 - 13:00",
+      "sunday": "Fermé"
+    },
+    "departments": [
+      {
+        "name": "Secrétariat Principal",
+        "phone": "+237 2 22 XX XX XX",
+        "email": "secretariat@lyceetechnique.cm"
+      },
+      {
+        "name": "Scolarité",
+        "phone": "+237 2 22 XX XX XX",
+        "email": "scolarite@lyceetechnique.cm"
+      },
+      {
+        "name": "Orientation et Admissions",
+        "phone": "+237 2 22 XX XX XX",
+        "email": "admissions@lyceetechnique.cm"
+      },
+      {
+        "name": "Vie Scolaire",
+        "phone": "+237 2 22 XX XX XX",
+        "email": "viescolaire@lyceetechnique.cm"
+      }
+    ]
+  }
+}
