@@ -27,7 +27,7 @@ stt: La filièreSciences et Technologies du Tertiaire (STT) en lycée technique 
 mem: La filièreMEM (Maintenance Electro-Mécanique) au lycée technique est unespécialité industrielle spécialisée sur l'entretien, le diagnostic et la réparation d'équipements combinant des systèmes électriques et mécaniques. Elle forme des techniciens capables d'intervenir sur des machines de production, des moteurs ou des systèmes automatisés, mélangeant théorique et pratique. 
 
 
-
+.
 
 
 
