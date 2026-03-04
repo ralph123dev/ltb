@@ -25,9 +25,7 @@ E: La filière E (Mathématiques et Techniques) au lycée technique est une form
 
 stt: La filièreSciences et Technologies du Tertiaire (STT) en lycée technique (notamment au Cameroun)prépare aux métiers de la gestion, du commerce et du secrétariat. Après une seconde générale/technique, elle se spécialise en première et terminale (ACC, ACA, CG, ESF) en se concentrant sur le droit, l'économie, la comptabilité et la communication
 mem: La filièreMEM (Maintenance Electro-Mécanique) au lycée technique est unespécialité industrielle spécialisée sur l'entretien, le diagnostic et la réparation d'équipements combinant des systèmes électriques et mécaniques. Elle forme des techniciens capables d'intervenir sur des machines de production, des moteurs ou des systèmes automatisés, mélangeant théorique et pratique. 
-
-
-.
+####
 
 
 
