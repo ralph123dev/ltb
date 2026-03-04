@@ -6,6 +6,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndP
 import { collection, query, orderBy, getDocs, addDoc, deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
 import img1 from './assets/img/img1.jpg';
 import img2 from './assets/img/img2.jpg';
+// @ts-ignore - Utilisé dans SearchResultsPage
 import searchData from './data.json';
 
 // Import branch images
@@ -376,6 +377,69 @@ const FormationsPage = ({ searchTerm, setSelectedFiliere }: any) => (
   </div>
 );
 
+const SearchResultsPage = ({ searchTerm, setSelectedFiliere }: any) => {
+  const searchResults = searchData.filieres.filter(filiere => {
+    const searchLower = searchTerm.toLowerCase();
+    return (
+      filiere.name.toLowerCase().includes(searchLower) ||
+      filiere.id.toLowerCase().includes(searchLower) ||
+      filiere.description.toLowerCase().includes(searchLower) ||
+      filiere.keywords.some(keyword => keyword.toLowerCase().includes(searchLower))
+    );
+  });
+
+  if (searchResults.length === 0) {
+    return (
+      <div className="page-standard">
+        <div className="container padding-v">
+          <div style={{ textAlign: 'center', padding: '60px 20px' }}>
+            <h2>Aucun résultat trouvé</h2>
+            <p>Essayez une autre recherche.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page-standard">
+      <section className="page-hero formations-hero">
+        <div className="container">
+          <h1>Résultats de recherche</h1>
+          <p>Nous avons trouvé <strong>{searchResults.length}</strong> résultat{searchResults.length > 1 ? 's' : ''} pour "<strong>{searchTerm}</strong>"</p>
+        </div>
+      </section>
+      <div className="container padding-v">
+        <div className="f-grid-v2">
+          {searchResults.map(filiere => (
+            <div key={filiere.id} className="f-card-v2 glass">
+              <span className="code-badge">{filiere.id}</span>
+              <div className="f-icon-container">
+                <h3 style={{ fontSize: '2.5rem', margin: '20px 0', color: '#4F46E5' }}>{filiere.id}</h3>
+              </div>
+              <h4>{filiere.name}</h4>
+              <p>{filiere.description}</p>
+              <div style={{ marginTop: '15px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                {filiere.keywords.map((keyword, idx) => (
+                  <span key={idx} style={{ 
+                    background: '#4F46E5', 
+                    color: 'white', 
+                    padding: '4px 12px', 
+                    borderRadius: '20px', 
+                    fontSize: '0.85rem' 
+                  }}>
+                    {keyword}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const DisciplinePage = () => {
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -740,7 +804,7 @@ function App() {
   const [showAuth, setShowAuth] = useState<'login' | 'register' | null>(null);
   const [selectedFiliere, setSelectedFiliere] = useState<any | null>(null);
   const [user, setUser] = useState<any>(null);
-  const [userProfile, setUserProfile] = useState<any>(null);
+  const [_userProfile, setUserProfile] = useState<any>(null);
 
   // Auth Form State
   const [loginData, setLoginData] = useState({ email: '', phone: '', password: '' });
@@ -914,7 +978,12 @@ function App() {
           <div className="nav-extra">
             <div className="search-v2 desktop-search">
               <IconSearch />
-              <input type="text" placeholder="Rechercher..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+              <input type="text" placeholder="Rechercher..." value={searchTerm} onChange={(e) => { 
+                setSearchTerm(e.target.value); 
+                if (e.target.value.trim() && activePage !== 'formations') {
+                  navigate('formations');
+                }
+              }} />
             </div>
             <div className="auth-btns desktop-auth">
               {user ? (
@@ -958,7 +1027,7 @@ function App() {
       <main className="main-viewport">
         {activePage === 'home' && <HomePage navigate={navigate} setShowAuth={setShowAuth} />}
         {activePage === 'about' && <AboutPage />}
-        {activePage === 'formations' && <FormationsPage searchTerm={searchTerm} setSelectedFiliere={setSelectedFiliere} />}
+        {activePage === 'formations' && (searchTerm.trim() ? <SearchResultsPage searchTerm={searchTerm} setSelectedFiliere={setSelectedFiliere} /> : <FormationsPage searchTerm={searchTerm} setSelectedFiliere={setSelectedFiliere} />)}
         {activePage === 'discipline' && <DisciplinePage />}
         {activePage === 'news' && <NewsPage />}
         {activePage === 'gallery' && <GalleryPage />}
