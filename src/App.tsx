@@ -377,7 +377,7 @@ const FormationsPage = ({ searchTerm, setSelectedFiliere }: any) => (
   </div>
 );
 
-const SearchResultsPage = ({ searchTerm, setSelectedFiliere }: any) => {
+const SearchResultsPage = ({ searchTerm }: any) => {
   const searchResults = searchData.filieres.filter(filiere => {
     const searchLower = searchTerm.toLowerCase();
     return (
@@ -421,12 +421,12 @@ const SearchResultsPage = ({ searchTerm, setSelectedFiliere }: any) => {
               <p>{filiere.description}</p>
               <div style={{ marginTop: '15px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {filiere.keywords.map((keyword, idx) => (
-                  <span key={idx} style={{ 
-                    background: '#4F46E5', 
-                    color: 'white', 
-                    padding: '4px 12px', 
-                    borderRadius: '20px', 
-                    fontSize: '0.85rem' 
+                  <span key={idx} style={{
+                    background: '#4F46E5',
+                    color: 'white',
+                    padding: '4px 12px',
+                    borderRadius: '20px',
+                    fontSize: '0.85rem'
                   }}>
                     {keyword}
                   </span>
@@ -978,8 +978,8 @@ function App() {
           <div className="nav-extra">
             <div className="search-v2 desktop-search">
               <IconSearch />
-              <input type="text" placeholder="Rechercher..." value={searchTerm} onChange={(e) => { 
-                setSearchTerm(e.target.value); 
+              <input type="text" placeholder="Rechercher..." value={searchTerm} onChange={(e) => {
+                setSearchTerm(e.target.value);
                 if (e.target.value.trim() && activePage !== 'formations') {
                   navigate('formations');
                 }
@@ -1027,7 +1027,7 @@ function App() {
       <main className="main-viewport">
         {activePage === 'home' && <HomePage navigate={navigate} setShowAuth={setShowAuth} />}
         {activePage === 'about' && <AboutPage />}
-        {activePage === 'formations' && (searchTerm.trim() ? <SearchResultsPage searchTerm={searchTerm} setSelectedFiliere={setSelectedFiliere} /> : <FormationsPage searchTerm={searchTerm} setSelectedFiliere={setSelectedFiliere} />)}
+        {activePage === 'formations' && (searchTerm.trim() ? <SearchResultsPage searchTerm={searchTerm} /> : <FormationsPage searchTerm={searchTerm} setSelectedFiliere={setSelectedFiliere} />)}
         {activePage === 'discipline' && <DisciplinePage />}
         {activePage === 'news' && <NewsPage />}
         {activePage === 'gallery' && <GalleryPage />}
