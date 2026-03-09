@@ -40,6 +40,8 @@ import gal13 from './assets/img/1771660202541.jpg';
 import gal14 from './assets/img/1771660208937.jpg';
 import gal15 from './assets/img/1771660213971.jpg';
 import gal16 from './assets/img/1771660222843.jpg';
+import logoImg from './assets/img/logo.jpg';
+
 
 // SVG Icons
 const IconSearch = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>;
@@ -287,8 +289,9 @@ const AboutPage = () => (
         <div className="text-side">
           <span className="subtitle">Notre Histoire</span>
           <h2>Plus de 40 ans de formation technique</h2>
-          <p>Le Lycée Technique de Bafoussam a ouvert ses portes avec une poignée d'ateliers. Aujourd'hui, il est le phare de l'enseignement technique dans la région de l'Ouest, formant des milliers de cadres chaque année.</p>
+          <p>Le Lycée Technique de Bafoussam est un établissement d'enseignement secondaire situé à Douala, au Cameroun. Il propose divers programmes d'enseignement technique, y compris des spécialités comme la Science et Technologie du Tertiaire et la Maintenance et Installation des Systèmes Électroniques.</p>
           <div className="vision-box glass">
+
             <h4>Notre Vision</h4>
             <p>"Devenir le centre d'excellence technologique leader en Afrique Centrale en alliant innovation numérique et savoir-faire industriel traditionnel."</p>
           </div>
@@ -310,9 +313,10 @@ const AboutPage = () => (
         <div className="grid-admin">
           <div className="admin-card-v2">
             <div className="admin-pfp"></div>
-            <h4>M. Jean-Paul Kamga</h4>
+            <h4>Mr Alain</h4>
             <span className="p-role">Proviseur du Lycée</span>
           </div>
+
           <div className="admin-card-v2">
             <div className="admin-pfp"></div>
             <h4>Mme Claire Mbah</h4>
@@ -715,10 +719,11 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
         <div className="admin-dashboard-v2 glass">
           <aside className="admin-sidebar">
             <div className="admin-info">
-              <div className="pfp-lg">R</div>
-              <h4>Proviseur Ralph</h4>
-              <p>ralphurgue@gmail.com</p>
+              <div className="pfp-lg">A</div>
+              <h4>Mr Alain</h4>
+              <p>alain@ltbafoussam.cm</p>
             </div>
+
             <nav className="admin-nav-tabs">
               <button className={activeTab === 'discipline' ? 'active' : ''} onClick={() => setActiveTab('discipline')}>Discipline</button>
               <button className={activeTab === 'news' ? 'active' : ''} onClick={() => setActiveTab('news')}>Actualités</button>
@@ -962,8 +967,10 @@ function App() {
       <nav className={`nav-v2 ${scrolled || activePage !== 'home' ? 'nav-sticky' : ''}`}>
         <div className="container nav-wrap">
           <div className="brand" onClick={() => navigate('home')}>
-            <span className="logo-main">LTB<span>.</span></span>
+            <img src={logoImg} alt="LTB Logo" className="logo-img" />
+            <span className="logo-main text-logo">LTB<span>.</span></span>
           </div>
+
 
           <div className="nav-links-v2">
             <button className={activePage === 'home' ? 'active' : ''} onClick={() => navigate('home')}>Accueil</button>
@@ -1038,7 +1045,9 @@ function App() {
       <footer className="footer-v2">
         <div className="container f-grid">
           <div className="f-col f-brand">
+            <img src={logoImg} alt="LTB Logo" className="logo-img-footer" />
             <span className="logo-main">LTB<span>.</span></span>
+
             <p>Forging excellence, building the future. Lycée Technique de Bafoussam.</p>
             <div className="f-socials">
               <a href="https://www.facebook.com/ltbaf" target="_blank" rel="noopener noreferrer" className="s-btn s-fb">

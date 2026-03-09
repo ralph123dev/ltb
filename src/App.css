@@ -105,11 +105,36 @@ body {
   font-weight: 900;
   letter-spacing: -2px;
   color: white;
+  display: flex;
+  align-items: center;
 }
 
 .logo-main span {
   color: var(--s-main);
 }
+
+.brand {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.logo-img {
+  height: 45px;
+  width: auto;
+  border-radius: 8px;
+  margin-right: 12px;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.logo-img-footer {
+  height: 60px;
+  width: auto;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
 
 .nav-links-v2 {
   display: flex;
@@ -1563,6 +1588,7 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
 /* Filiere Card Images */
 .f-icon-container {
   width: 100%;
@@ -1626,8 +1652,13 @@ body {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Button Loader */
