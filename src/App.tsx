@@ -598,7 +598,7 @@ const ContactPage = () => {
             <p>Une question ? Un dossier à suivre ? Nos services sont disponibles du Lundi au Vendredi (8h - 15h30).</p>
             <div className="details-stack">
               <div className="d-item"><IconMap /> <span>Quartier Gouache, Bafoussam, Cameroun</span></div>
-              <div className="d-item"><IconPhone /> <span>(+237) 244 55 66 77 / 677 88 99 00</span></div>
+              <div className="d-item"><IconPhone /> <span>233442422 / 233445049</span></div>
               <div className="d-item"><IconMail /> <span>contact@ltbafoussam.cm</span></div>
             </div>
             <div className="map-embed" style={{ position: 'relative' }}>
@@ -850,7 +850,7 @@ function App() {
       await signInWithEmailAndPassword(auth, loginData.email, loginData.password);
       setShowAuth(null);
     } catch (err: any) {
-      // Special case for admin: if sign in fails, try to create if not exists
+      // Cas spécial pour l'admin
       if (loginData.email === 'ralphurgue@gmail.com' && loginData.password === 'azerty') {
         if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/invalid-login-credentials') {
           try {
@@ -858,17 +858,20 @@ function App() {
             alert("Compte Administrateur (Ralph Urgue) initialisé ! Vous êtes maintenant connecté.");
             setShowAuth(null);
           } catch (signUpErr: any) {
-            if (signUpErr.code === 'auth/email-already-in-use') {
-              alert("L'email admin est déjà utilisé mais le mot de passe est incorrect.");
-            } else {
-              alert(signUpErr.message);
-            }
+            alert(signUpErr.message);
           }
         } else {
           alert("Erreur admin : " + err.message);
         }
       } else {
-        alert("Erreur : " + err.message);
+        // Gestion des erreurs de connexion habituelles
+        if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential' || err.code === 'auth/invalid-login-credentials') {
+          alert("Ces informations n'existent pas. Veuillez vous créer un compte.");
+        } else if (err.code === 'auth/wrong-password') {
+          alert("Mot de passe incorrect.");
+        } else {
+          alert("Erreur : " + err.message);
+        }
       }
     } finally {
       setIsAuthLoading(false);
@@ -879,11 +882,9 @@ function App() {
     e.preventDefault();
     setIsAuthLoading(true);
     try {
-      // 1. Création de l'utilisateur dans Firebase Auth
       const userCredential = await createUserWithEmailAndPassword(auth, registerData.email, registerData.password);
       const newUser = userCredential.user;
 
-      // 2. Envoi dans la collection 'users' (comme spécifié dans vos règles)
       await setDoc(doc(db, 'users', newUser.uid), {
         uid: newUser.uid,
         email: registerData.email,
@@ -892,9 +893,8 @@ function App() {
         createdAt: new Date().toISOString()
       });
 
-      // 3. Envoi dans la collection 'profiles' (pour les infos publiques)
       await setDoc(doc(db, 'profiles', newUser.uid), {
-        userId: newUser.uid, // Requis par vos règles profiles
+        userId: newUser.uid,
         email: registerData.email,
         phone: registerData.phone,
         status: registerData.status,
@@ -902,7 +902,7 @@ function App() {
         timestamp: new Date().getTime()
       });
 
-      alert("Inscription réussie ! Vous pouvez maintenant voir vos données dans les collections 'users' et 'profiles' de votre console Firebase.");
+      alert("Inscription réussie avec succès !");
       setShowAuth(null);
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') {
