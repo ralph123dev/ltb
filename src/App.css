@@ -1435,6 +1435,30 @@ body {
   transform: scale(1.1);
 }
 
+.user-nav-box-mob {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.user-nav-box-mob .user-email-chip {
+  max-width: 100%;
+  justify-content: flex-start;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+}
+
+.user-nav-box-mob .btn-logout-icon {
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  justify-content: center;
+}
+
 /* ADMIN DASHBOARD V2 */
 .admin-dashboard-v2 {
   display: grid;

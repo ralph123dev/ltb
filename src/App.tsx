@@ -720,8 +720,8 @@ const AdminPage = ({ isAdmin, user, handleLogout, setShowAuth }: any) => {
           <aside className="admin-sidebar">
             <div className="admin-info">
               <div className="pfp-lg">A</div>
-              <h4>Mr Alain</h4>
-              <p>alain@ltbafoussam.cm</p>
+              <h4>Mr Lechié Nde</h4>
+              <p>ndé@gmail.com</p>
             </div>
 
             <nav className="admin-nav-tabs">
@@ -1024,8 +1024,21 @@ function App() {
             <button onClick={() => navigate('gallery')}>Galerie</button>
             <button onClick={() => navigate('contact')}>Contact</button>
             <div className="mob-auth-row">
-              <button className="btn-secondary-v2" onClick={() => { setShowAuth('login'); setMobileMenuOpen(false); }}>Se connecter</button>
-              <button className="btn-primary-v2" onClick={() => { setShowAuth('register'); setMobileMenuOpen(false); }}>S'inscrire</button>
+              {user ? (
+                <div className="user-nav-box-mob">
+                  <span className="user-email-chip" onClick={() => { isAdmin ? navigate('admin') : null; setMobileMenuOpen(false); }}>
+                    <IconUser /> {user.email}
+                  </span>
+                  <button className="btn-logout-icon" onClick={() => { handleLogout(); setMobileMenuOpen(false); }} title="Déconnexion">
+                    <IconLogout /> <span>Déconnexion</span>
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <button className="btn-secondary-v2" onClick={() => { setShowAuth('login'); setMobileMenuOpen(false); }}>Se connecter</button>
+                  <button className="btn-primary-v2" onClick={() => { setShowAuth('register'); setMobileMenuOpen(false); }}>S'inscrire</button>
+                </>
+              )}
             </div>
           </div>
         )}
